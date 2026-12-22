@@ -1,8 +1,15 @@
 services:
   flaky-api:
     build: ./api
+    hostname: flaky-api
     ports:
       - "3000:3000"
+
+  flaky-api-2:
+    build: ./api
+    hostname: flaky-api-2
+    ports:
+      - "3001:3000"
 
   nginx:
     image: nginx:alpine
@@ -12,6 +19,7 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
       - flaky-api
+      - flaky-api-2
 
   k6:
     image: grafana/k6:latest
